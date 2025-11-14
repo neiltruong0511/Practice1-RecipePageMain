@@ -1,0 +1,156 @@
+/* --------------------------------------------------
+   Global
+-------------------------------------------------- */
+body {
+  font-family: var(--font-body);        /* Font chữ chính (Outfit) dùng cho toàn trang */
+  font-size: var(--font-size-body);     /* Cỡ chữ mặc định theo biến trong :root (16px) */
+  background: var(--stone-100);         /* Màu nền tổng thể của trang */
+  margin: 0;                            /* Xóa margin mặc định của trình duyệt */
+  padding: 0;                           /* Xóa padding mặc định */
+  color: var(--stone-600);              /* Màu chữ mặc định */
+  line-height: 1.6;                     /* Tăng khoảng cách dòng cho dễ đọc */
+}
+
+/* --------------------------------------------------
+   Container (mobile first)
+-------------------------------------------------- */
+.container {
+  max-width: 740px;                     /* Độ rộng tối đa khi lên desktop */
+  margin: 0 auto;                       /* Căn giữa container (left + right auto) */
+  background: var(--white);             /* Nền trắng tách biệt khỏi body */
+  padding: 24px;                        /* Padding mặc định cho mobile */
+  border-radius: 16px;                  /* Bo góc container */
+}
+
+/* Desktop spacing */
+@media (min-width: 768px) {
+  body {
+    padding: 48px 0;                    /* Trên màn lớn, tạo không gian thoáng trên dưới */
+  }
+  .container {
+    padding: 40px;                      /* Container có padding rộng hơn trên desktop */
+  }
+}
+
+/* --------------------------------------------------
+   Hero Image
+-------------------------------------------------- */
+.hero-image {
+  width: 100%;                          /* Cho ảnh full chiều ngang container */
+  border-radius: 12px;                  /* Bo góc ảnh cho đẹp */
+}
+
+@media (min-width: 768px) {
+  .hero-image {
+    border-radius: 16px;                /* Trên desktop bo góc lớn hơn */
+  }
+}
+
+/* --------------------------------------------------
+   Headings
+-------------------------------------------------- */
+h1, h2 {
+  font-family: var(--font-heading);     /* Dùng font Young Serif cho headings */
+  color: var(--stone-900);              /* Màu chữ mặc định của heading */
+}
+
+h1 {
+  font-size: 2rem;                      /* Kích thước H1 */
+  margin-top: 24px;                     /* Khoảng cách phía trên */
+}
+
+h2 {
+  margin-top: 32px;                     /* Khoảng cách phía trên */
+  font-size: 1.75rem;                   /* Kích thước H2 */
+  color: var(--brown-800);              /* H2 có màu nâu – theo style guide */
+}
+
+/* --------------------------------------------------
+   Description paragraph
+-------------------------------------------------- */
+.description {
+  margin-top: 16px;                     /* Khoảng cách so với H1 */
+}
+
+/* --------------------------------------------------
+   Preparation box
+-------------------------------------------------- */
+.container.prep-box {
+  background: var(--rose-50);           /* Màu hồng nhạt theo style guide */
+  padding: 20px;                        /* Không gian bên trong box */
+  border-radius: 12px;                  /* Bo góc box */
+  margin-top: 32px;                     /* Khoảng cách phía trên */
+}
+
+.prep-box h3 {
+  color: var(--rose-800);               /* Màu tiêu đề hồng đậm */
+  margin-bottom: 12px;                  /* Khoảng cách dưới tiêu đề */
+  font-size: 1.25rem;                   /* Cỡ chữ lớn hơn body */
+}
+
+.prep-box ul li {
+  margin-bottom: 8px;                   /* Khoảng cách từng item */
+}
+
+/* --------------------------------------------------
+   Ingredients list
+-------------------------------------------------- */
+.ingredients li {
+  margin-bottom: 8px;                   /* Khoảng cách từng nguyên liệu */
+  color: var(--stone-600);              /* Màu chữ xám đậm */
+  padding-left: 4px;                    /* Dịch nhẹ nội dung sang phải */
+}
+
+/* --------------------------------------------------
+   Divider line
+-------------------------------------------------- */
+hr {
+  border: none;                         /* Xóa border mặc định */
+  border-top: 1px solid var(--stone-150); /* Đường line mảnh giống bản mẫu */
+  margin-top: 32px;                     /* Khoảng cách phía trên */
+}
+
+/* --------------------------------------------------
+   Instructions list
+-------------------------------------------------- */
+.instructions {
+  counter-reset: step-counter;          /* Reset counter (nếu muốn làm số thứ tự custom) */
+}
+
+.instructions li {
+  margin-bottom: 14px;                  /* Khoảng cách giữa từng bước */
+  padding-left: 4px;                    /* Dịch nhẹ nội dung */
+}
+
+.instructions li strong {
+  color: var(--brown-800);              /* Màu làm nổi bật tiêu đề bước */
+}
+
+/* --------------------------------------------------
+   Nutrition section
+-------------------------------------------------- */
+.nutrition-text {
+  margin-top: 12px;                     /* Khoảng cách so với heading */
+  color: var(--stone-600);              /* Màu chữ mô tả */
+}
+
+.nutrition-table {
+  margin-top: 16px;                     /* Khoảng cách so với đoạn text */
+}
+
+.row {
+  display: flex;                        /* Dàn hàng ngang */
+  justify-content: space-between;       /* Tách tên và chỉ số ra 2 bên */
+  padding: 14px 0;                      /* Khoảng cách trên/dưới mỗi hàng */
+  border-bottom: 1px solid var(--stone-150); /* Gạch chia từng dòng */
+}
+
+.row:last-child {
+  border-bottom: none;                  /* Xóa đường gạch của hàng cuối */
+}
+
+.value {
+  color: var(--brown-800);              /* Màu đậm cho số liệu dinh dưỡng */
+  font-weight: 700;                     /* Đậm để tạo điểm nhấn */
+}
+
